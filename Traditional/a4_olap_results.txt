@@ -1,0 +1,47 @@
+﻿ city_name | order_count | total_amount 
+-----------+-------------+--------------
+ Nashik    |        2540 |    520736.00
+ Mumbai    |        2479 |    508895.00
+ Nagpur    |        2478 |    508639.00
+ Pune      |        2504 |    507860.00
+(4 rows)
+
+ city_name | product_category_name | order_count | total_amount 
+-----------+-----------------------+-------------+--------------
+ Mumbai    | Dairy                 |         817 |    267200.00
+ Mumbai    | Vegetables            |         823 |    140314.00
+ Mumbai    | Fruits                |         839 |    101381.00
+ Nagpur    | Dairy                 |         827 |    265804.00
+ Nagpur    | Vegetables            |         827 |    143173.00
+ Nagpur    | Fruits                |         824 |     99662.00
+ Nashik    | Dairy                 |         849 |    277682.00
+ Nashik    | Vegetables            |         838 |    141393.00
+ Nashik    | Fruits                |         853 |    101661.00
+ Pune      | Dairy                 |         795 |    258083.00
+ Pune      | Vegetables            |         896 |    152139.00
+ Pune      | Fruits                |         813 |     97638.00
+(12 rows)
+
+ product_category_name | order_count | total_amount 
+-----------------------+-------------+--------------
+ Dairy                 |        1621 |    524215.00
+ Vegetables            |        1730 |    296093.00
+ Fruits                |        1657 |    199170.00
+(3 rows)
+
+ city_name | product_category_name | total_amount 
+-----------+-----------------------+--------------
+ Mumbai    | Dairy                 |    131883.00
+ Mumbai    | Vegetables            |     68863.00
+ Pune      | Dairy                 |    125980.00
+ Pune      | Vegetables            |     78361.00
+(4 rows)
+
+ city_name | dairy_amount | vegetables_amount | fruits_amount | total_amount 
+-----------+--------------+-------------------+---------------+--------------
+ Nashik    |    277682.00 |         141393.00 |     101661.00 |    520736.00
+ Mumbai    |    267200.00 |         140314.00 |     101381.00 |    508895.00
+ Nagpur    |    265804.00 |         143173.00 |      99662.00 |    508639.00
+ Pune      |    258083.00 |         152139.00 |      97638.00 |    507860.00
+(4 rows)
+
