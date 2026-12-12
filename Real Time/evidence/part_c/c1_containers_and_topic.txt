@@ -1,0 +1,8 @@
+NAME         IMAGE                                      COMMAND                  SERVICE      CREATED         STATUS                   PORTS
+clickhouse   clickhouse/clickhouse-server:24.8-alpine   "/entrypoint.sh"         clickhouse   5 minutes ago   Up 5 minutes (healthy)   0.0.0.0:8123->8123/tcp, [::]:8123->8123/tcp, 0.0.0.0:9000->9000/tcp, [::]:9000->9000/tcp, 9009/tcp
+grafana      grafana/grafana:11.3.0                     "/run.sh"                grafana      5 minutes ago   Up 4 minutes             0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+kafka        confluentinc/cp-kafka:7.6.1                "/etc/confluent/dock…"   kafka        5 minutes ago   Up 3 minutes (healthy)   0.0.0.0:9092->9092/tcp, [::]:9092->9092/tcp
+spark        part_c_realtime-spark                      "/opt/entrypoint.sh …"   spark        3 seconds ago   Up 1 second              0.0.0.0:7077->7077/tcp, [::]:7077->7077/tcp, 0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+zookeeper    confluentinc/cp-zookeeper:7.6.1            "/etc/confluent/dock…"   zookeeper    3 minutes ago   Up 3 minutes (healthy)   2888/tcp, 0.0.0.0:2181->2181/tcp, [::]:2181->2181/tcp, 3888/tcp
+Topic: grocery-events	TopicId: ei48KXL4RoqhmOoWh1JWyw	PartitionCount: 1	ReplicationFactor: 1	Configs: 
+	Topic: grocery-events	Partition: 0	Leader: 1	Replicas: 1	Isr: 1

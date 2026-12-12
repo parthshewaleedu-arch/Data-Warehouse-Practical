@@ -1,0 +1,12 @@
+--- Step 1: Pause Producer (PID=71349) & wait 6s for pending events ---
+--- Step 2: Create orders_batch and copy orders_stream once (equal counts initially) ---
+   ┌─table_name────┬─row_count─┬─total_amount─┐
+1. │ orders_batch  │        48 │         9244 │
+2. │ orders_stream │        48 │         9244 │
+   └───────────────┴───────────┴──────────────┘
+--- Step 3: Resume Producer for 12s without updating orders_batch ---
+--- Step 4: Verify orders_stream grew while orders_batch remained unchanged ---
+   ┌─table_name────┬─row_count─┬─total_amount─┐
+1. │ orders_batch  │        48 │         9244 │
+2. │ orders_stream │        59 │        11324 │
+   └───────────────┴───────────┴──────────────┘

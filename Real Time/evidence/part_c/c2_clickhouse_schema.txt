@@ -1,0 +1,5 @@
+city	String					
+product_category	String					
+amount	Float64					
+event_time	DateTime(\'UTC\')					
+CREATE TABLE freshcart_realtime.orders_stream\n(\n    `city` String,\n    `product_category` String,\n    `amount` Float64,\n    `event_time` DateTime(\'UTC\')\n)\nENGINE = MergeTree\nORDER BY event_time\nSETTINGS index_granularity = 8192
