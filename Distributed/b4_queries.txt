@@ -1,0 +1,44 @@
+﻿  city  | total_orders | total_amount 
+--------+--------------+--------------
+ Mumbai |        24922 |      5099857
+ Nagpur |        24972 |      5122773
+ Nashik |        25019 |      5136951
+ Pune   |        25087 |      5146587
+(4 rows)
+
+                                                        QUERY PLAN                                                         
+---------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=12406.82..12656.82 rows=100000 width=72)
+   Sort Key: remote_scan.city
+   ->  Custom Scan (Citus Adaptive)  (cost=0.00..0.00 rows=100000 width=72)
+         Task Count: 32
+         Tasks Shown: One of 32
+         ->  Task
+               Node: host=citus_worker1 port=5432 dbname=freshcart
+               ->  HashAggregate  (cost=529.28..531.78 rows=200 width=72)
+                     Group Key: city
+                     ->  Seq Scan on orders_distributed_102008 orders_distributed  (cost=0.00..412.16 rows=15616 width=64)
+(10 rows)
+
+                                                                               QUERY PLAN                                                                                
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=12406.82..12656.82 rows=100000 width=72) (actual time=69.274..69.276 rows=4 loops=1)
+   Sort Key: remote_scan.city
+   Sort Method: quicksort  Memory: 25kB
+   ->  Custom Scan (Citus Adaptive)  (cost=0.00..0.00 rows=100000 width=72) (actual time=69.245..69.248 rows=4 loops=1)
+         Task Count: 32
+         Tuple data received from nodes: 102 bytes
+         Tasks Shown: One of 32
+         ->  Task
+               Tuple data received from node: 26 bytes
+               Node: host=citus_worker1 port=5432 dbname=freshcart
+               ->  HashAggregate  (cost=529.28..531.78 rows=200 width=72) (actual time=14.785..14.786 rows=1 loops=1)
+                     Group Key: city
+                     Batches: 1  Memory Usage: 40kB
+                     ->  Seq Scan on orders_distributed_102038 orders_distributed  (cost=0.00..412.16 rows=15616 width=64) (actual time=0.021..3.170 rows=25019 loops=1)
+                   Planning Time: 0.390 ms
+                   Execution Time: 14.908 ms
+ Planning Time: 0.501 ms
+ Execution Time: 69.295 ms
+(18 rows)
+

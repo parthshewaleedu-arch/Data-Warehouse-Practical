@@ -1,0 +1,60 @@
+﻿=== 1. Baseline: Cluster Status & City-wise Aggregation ===
+NAME            IMAGE                  COMMAND                  SERVICE         CREATED          STATUS                    PORTS
+citus_master    citusdata/citus:12.1   "docker-entrypoint.s…"   citus_master    52 seconds ago   Up 44 seconds (healthy)   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
+citus_worker1   citusdata/citus:12.1   "docker-entrypoint.s…"   citus_worker1   52 seconds ago   Up 51 seconds (healthy)   5432/tcp
+citus_worker2   citusdata/citus:12.1   "docker-entrypoint.s…"   citus_worker2   52 seconds ago   Up 51 seconds (healthy)   5432/tcp
+  city  | total_orders | total_amount 
+--------+--------------+--------------
+ Mumbai |        24922 |      5099857
+ Nagpur |        24972 |      5122773
+ Nashik |        25019 |      5136951
+ Pune   |        25087 |      5146587
+(4 rows)
+
+
+=== 2. Stopping citus_worker2 ONLY ===
+docker :  Container citus_worker2 Stopping 
+At line:8 char:8
++ $b5 += docker compose stop citus_worker2 2>&1
++        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container citus_worker2 Stopping :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container citus_worker2 Stopped 
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+
+=== 3. Running City-wise Aggregation While citus_worker2 is STOPPED ===
+docker : psql:/sql/b5_failure_test.sql:8: ERROR:  connection to the remote node postgres@citus_worker2:5432 failed 
+with the following error: could not translate host name "citus_worker2" to address: Name or service not known
+At line:12 char:8
++ $b5 += docker exec citus_master psql -U postgres -d freshcart -f /sql ...
++        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (psql:/sql/b5_fa...rvice not known:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+=== 4. Restarting citus_worker2 ONLY and Waiting for Healthy ===
+docker :  Container citus_worker2 Starting 
+At line:15 char:8
++ $b5 += docker compose start citus_worker2 2>&1
++        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container citus_worker2 Starting :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container citus_worker2 Started 
+
+=== 5. Verifying Active Workers & Rerunning City-wise Aggregation ===
+   node_name   | node_port 
+---------------+-----------
+ citus_worker1 |      5432
+ citus_worker2 |      5432
+(2 rows)
+
+  city  | total_orders | total_amount 
+--------+--------------+--------------
+ Mumbai |        24922 |      5099857
+ Nagpur |        24972 |      5122773
+ Nashik |        25019 |      5136951
+ Pune   |        25087 |      5146587
+(4 rows)
+

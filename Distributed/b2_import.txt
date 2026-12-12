@@ -1,0 +1,34 @@
+﻿CREATE TABLE
+DO
+TRUNCATE TABLE
+COPY 100000
+ total_rows 
+------------
+     100000
+(1 row)
+
+ total_amount 
+--------------
+     20506168
+(1 row)
+
+  min_date  |  max_date  
+------------+------------
+ 2026-10-01 | 2026-11-30
+(1 row)
+
+  city  | city_count 
+--------+------------
+ Mumbai |      24922
+ Nagpur |      24972
+ Nashik |      25019
+ Pune   |      25087
+(4 rows)
+
+ product_category 
+------------------
+ Dairy
+ Fruits
+ Vegetables
+(3 rows)
+

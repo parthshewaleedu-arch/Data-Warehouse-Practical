@@ -1,0 +1,12 @@
+Dataset Validation Report
+=========================
+File: D:\DW-Practical\Fresh Cart Project\Fresh Cart Project\FreshCart_Distributed_100000.csv
+Headers: ['id', 'city', 'product_category', 'order_date', 'amount']
+Total Data Rows: 100000
+Missing Values (any column empty): 0
+Duplicate IDs: 0
+Duplicate Full Rows: 0
+Invalid Dates: 0
+Invalid Amounts: 0
+Distinct Cities (4): {'Mumbai': 24922, 'Nagpur': 24972, 'Nashik': 25019, 'Pune': 25087}
+Distinct Categories (3): {'Dairy': 33418, 'Fruits': 33387, 'Vegetables': 33195}

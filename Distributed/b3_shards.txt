@@ -1,0 +1,42 @@
+﻿ shardid |        shard_name         |   nodename    | nodeport | shard_size 
+---------+---------------------------+---------------+----------+------------
+  102008 | orders_distributed_102008 | citus_worker1 |     5432 |    2129920
+  102009 | orders_distributed_102009 | citus_worker2 |     5432 |       8192
+  102010 | orders_distributed_102010 | citus_worker1 |     5432 |       8192
+  102011 | orders_distributed_102011 | citus_worker2 |     5432 |       8192
+  102012 | orders_distributed_102012 | citus_worker1 |     5432 |       8192
+  102013 | orders_distributed_102013 | citus_worker2 |     5432 |       8192
+  102014 | orders_distributed_102014 | citus_worker1 |     5432 |       8192
+  102015 | orders_distributed_102015 | citus_worker2 |     5432 |       8192
+  102016 | orders_distributed_102016 | citus_worker1 |     5432 |       8192
+  102017 | orders_distributed_102017 | citus_worker2 |     5432 |    1605632
+  102018 | orders_distributed_102018 | citus_worker1 |     5432 |       8192
+  102019 | orders_distributed_102019 | citus_worker2 |     5432 |       8192
+  102020 | orders_distributed_102020 | citus_worker1 |     5432 |       8192
+  102021 | orders_distributed_102021 | citus_worker2 |     5432 |       8192
+  102022 | orders_distributed_102022 | citus_worker1 |     5432 |       8192
+  102023 | orders_distributed_102023 | citus_worker2 |     5432 |       8192
+  102024 | orders_distributed_102024 | citus_worker1 |     5432 |       8192
+  102025 | orders_distributed_102025 | citus_worker2 |     5432 |       8192
+  102026 | orders_distributed_102026 | citus_worker1 |     5432 |       8192
+  102027 | orders_distributed_102027 | citus_worker2 |     5432 |       8192
+  102028 | orders_distributed_102028 | citus_worker1 |     5432 |       8192
+  102029 | orders_distributed_102029 | citus_worker2 |     5432 |       8192
+  102030 | orders_distributed_102030 | citus_worker1 |     5432 |       8192
+  102031 | orders_distributed_102031 | citus_worker2 |     5432 |       8192
+  102032 | orders_distributed_102032 | citus_worker1 |     5432 |       8192
+  102033 | orders_distributed_102033 | citus_worker2 |     5432 |       8192
+  102034 | orders_distributed_102034 | citus_worker1 |     5432 |    1605632
+  102035 | orders_distributed_102035 | citus_worker2 |     5432 |       8192
+  102036 | orders_distributed_102036 | citus_worker1 |     5432 |       8192
+  102037 | orders_distributed_102037 | citus_worker2 |     5432 |       8192
+  102038 | orders_distributed_102038 | citus_worker1 |     5432 |    2129920
+  102039 | orders_distributed_102039 | citus_worker2 |     5432 |       8192
+(32 rows)
+
+   nodename    | nodeport | shard_count 
+---------------+----------+-------------
+ citus_worker1 |     5432 |          16
+ citus_worker2 |     5432 |          16
+(2 rows)
+

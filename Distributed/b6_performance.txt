@@ -1,0 +1,121 @@
+CREATE TABLE
+TRUNCATE TABLE
+INSERT 0 100000
+     table_name     | total_rows | total_amount 
+--------------------+------------+--------------
+ orders_local       |     100000 |     20506168
+ orders_distributed |     100000 |     20506168
+(2 rows)
+
+Timing is on.
+  city  | product_category | total_orders | total_amount 
+--------+------------------+--------------+--------------
+ Mumbai | Dairy            |         8306 |      2693528
+ Mumbai | Fruits           |         8385 |      1004025
+ Mumbai | Vegetables       |         8231 |      1402304
+ Nagpur | Dairy            |         8316 |      2703259
+ Nagpur | Fruits           |         8324 |       999255
+ Nagpur | Vegetables       |         8332 |      1420259
+ Nashik | Dairy            |         8347 |      2712514
+ Nashik | Fruits           |         8248 |       991206
+ Nashik | Vegetables       |         8424 |      1433231
+ Pune   | Dairy            |         8449 |      2740413
+ Pune   | Fruits           |         8430 |      1011436
+ Pune   | Vegetables       |         8208 |      1394738
+(12 rows)
+
+Time: 35.129 ms
+  city  | product_category | total_orders | total_amount 
+--------+------------------+--------------+--------------
+ Mumbai | Dairy            |         8306 |      2693528
+ Mumbai | Fruits           |         8385 |      1004025
+ Mumbai | Vegetables       |         8231 |      1402304
+ Nagpur | Dairy            |         8316 |      2703259
+ Nagpur | Fruits           |         8324 |       999255
+ Nagpur | Vegetables       |         8332 |      1420259
+ Nashik | Dairy            |         8347 |      2712514
+ Nashik | Fruits           |         8248 |       991206
+ Nashik | Vegetables       |         8424 |      1433231
+ Pune   | Dairy            |         8449 |      2740413
+ Pune   | Fruits           |         8430 |      1011436
+ Pune   | Vegetables       |         8208 |      1394738
+(12 rows)
+
+Time: 36.879 ms
+  city  | product_category | total_orders | total_amount 
+--------+------------------+--------------+--------------
+ Mumbai | Dairy            |         8306 |      2693528
+ Mumbai | Fruits           |         8385 |      1004025
+ Mumbai | Vegetables       |         8231 |      1402304
+ Nagpur | Dairy            |         8316 |      2703259
+ Nagpur | Fruits           |         8324 |       999255
+ Nagpur | Vegetables       |         8332 |      1420259
+ Nashik | Dairy            |         8347 |      2712514
+ Nashik | Fruits           |         8248 |       991206
+ Nashik | Vegetables       |         8424 |      1433231
+ Pune   | Dairy            |         8449 |      2740413
+ Pune   | Fruits           |         8430 |      1011436
+ Pune   | Vegetables       |         8208 |      1394738
+(12 rows)
+
+Time: 35.848 ms
+  city  | product_category | total_orders | total_amount 
+--------+------------------+--------------+--------------
+ Mumbai | Dairy            |         8306 |      2693528
+ Mumbai | Fruits           |         8385 |      1004025
+ Mumbai | Vegetables       |         8231 |      1402304
+ Nagpur | Dairy            |         8316 |      2703259
+ Nagpur | Fruits           |         8324 |       999255
+ Nagpur | Vegetables       |         8332 |      1420259
+ Nashik | Dairy            |         8347 |      2712514
+ Nashik | Fruits           |         8248 |       991206
+ Nashik | Vegetables       |         8424 |      1433231
+ Pune   | Dairy            |         8449 |      2740413
+ Pune   | Fruits           |         8430 |      1011436
+ Pune   | Vegetables       |         8208 |      1394738
+(12 rows)
+
+Time: 50.085 ms
+  city  | product_category | total_orders | total_amount 
+--------+------------------+--------------+--------------
+ Mumbai | Dairy            |         8306 |      2693528
+ Mumbai | Fruits           |         8385 |      1004025
+ Mumbai | Vegetables       |         8231 |      1402304
+ Nagpur | Dairy            |         8316 |      2703259
+ Nagpur | Fruits           |         8324 |       999255
+ Nagpur | Vegetables       |         8332 |      1420259
+ Nashik | Dairy            |         8347 |      2712514
+ Nashik | Fruits           |         8248 |       991206
+ Nashik | Vegetables       |         8424 |      1433231
+ Pune   | Dairy            |         8449 |      2740413
+ Pune   | Fruits           |         8430 |      1011436
+ Pune   | Vegetables       |         8208 |      1394738
+(12 rows)
+
+Time: 54.265 ms
+  city  | product_category | total_orders | total_amount 
+--------+------------------+--------------+--------------
+ Mumbai | Dairy            |         8306 |      2693528
+ Mumbai | Fruits           |         8385 |      1004025
+ Mumbai | Vegetables       |         8231 |      1402304
+ Nagpur | Dairy            |         8316 |      2703259
+ Nagpur | Fruits           |         8324 |       999255
+ Nagpur | Vegetables       |         8332 |      1420259
+ Nashik | Dairy            |         8347 |      2712514
+ Nashik | Fruits           |         8248 |       991206
+ Nashik | Vegetables       |         8424 |      1433231
+ Pune   | Dairy            |         8449 |      2740413
+ Pune   | Fruits           |         8430 |      1011436
+ Pune   | Vegetables       |         8208 |      1394738
+(12 rows)
+
+Time: 72.210 ms
+Timing is off.
+
+=== Median Execution Time Summary ===
+orders_local runs (ms): 35.129, 36.879, 35.848 -> Median = 35.848 ms
+orders_distributed runs (ms): 50.085, 54.265, 72.210 -> Median = 54.265 ms
+
+Why orders_local is faster here:
+- For 100,000 rows, PostgreSQL scans orders_local in memory/local disk in a single process.
+- orders_distributed adds coordinator planning, network round-trips to 2 workers across 32 shards, and result merging overhead, which outweighs parallel scan gains at this small dataset size.

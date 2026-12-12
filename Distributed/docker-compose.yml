@@ -1,0 +1,75 @@
+services:
+  citus_master:
+    image: citusdata/citus:12.1
+    container_name: citus_master
+    hostname: citus_master
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: freshcart
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - citus_master_data:/var/lib/postgresql/data
+      - "../Fresh Cart Project/Fresh Cart Project/FreshCart_Distributed_100000.csv:/data/FreshCart_Distributed_100000.csv:ro"
+      - ./sql:/sql:ro
+    networks:
+      - citus_net
+    depends_on:
+      citus_worker1:
+        condition: service_healthy
+      citus_worker2:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d freshcart"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  citus_worker1:
+    image: citusdata/citus:12.1
+    container_name: citus_worker1
+    hostname: citus_worker1
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: freshcart
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - citus_worker1_data:/var/lib/postgresql/data
+    networks:
+      - citus_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d freshcart"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  citus_worker2:
+    image: citusdata/citus:12.1
+    container_name: citus_worker2
+    hostname: citus_worker2
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: freshcart
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - citus_worker2_data:/var/lib/postgresql/data
+    networks:
+      - citus_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d freshcart"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+networks:
+  citus_net:
+    driver: bridge
+
+volumes:
+  citus_master_data:
+  citus_worker1_data:
+  citus_worker2_data:

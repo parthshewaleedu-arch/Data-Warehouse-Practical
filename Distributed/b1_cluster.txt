@@ -1,0 +1,13 @@
+﻿=== Enable Citus Extension on Worker 1 ===
+CREATE EXTENSION
+=== Enable Citus Extension on Worker 2 ===
+CREATE EXTENSION
+=== Run B1 Init on Coordinator (citus_master) ===
+CREATE EXTENSION
+DO
+   node_name   | node_port 
+---------------+-----------
+ citus_worker1 |      5432
+ citus_worker2 |      5432
+(2 rows)
+

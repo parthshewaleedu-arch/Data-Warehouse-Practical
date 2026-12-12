@@ -1,0 +1,29 @@
+=== EXECUTION LOG: Distributed Data Warehouse Practical (Part B - Citus) ===
+Started: 2026-12-12
+Project Directory: D:\DW-Practical\distributed-dw-lab
+
+[Phase 0]
+- Verified docker-compose.yml, sql\b1_init.sql, and CSV path.
+- Created results\ directory and ran dataset_validation.txt.
+
+[B1]
+- Started citus_master, citus_worker1, citus_worker2 via docker compose up -d --wait.
+- Enabled citus extension on all 3 nodes and registered both workers.
+- Verified 2 active worker nodes in results\b1_cluster.txt.
+
+[B2]
+- Created orders_distributed, distributed by city, imported 100,000 rows from /data/FreshCart_Distributed_100000.csv.
+- Verified 100,000 rows and total_amount = 20506168 in results\b2_import.txt.
+
+[B3]
+- Inspected 32 shards (16 on citus_worker1, 16 on citus_worker2) in results\b3_shards.txt.
+
+[B4]
+- Ran city-wise COUNT/SUM, EXPLAIN, and EXPLAIN ANALYZE in results\b4_queries.txt.
+
+[B5]
+- Stopped citus_worker2, observed connection/DNS error on distributed query, restarted citus_worker2, verified recovery in results\b5_failure_test.txt.
+
+[B6]
+- Created orders_local (100,000 rows, total 20506168), ran 3x benchmarks each.
+- Local median: 35.848 ms; Distributed median: 54.265 ms. Saved in results\b6_performance.txt.
